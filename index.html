@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f5f0">
+  <meta name="description" content="سَعّر — أداة عربية خفيفة لتسعير عروض الخدمات، حساب هامش الربح، ومتابعة العروض من مكان واحد.">
+  <title>سَعّر — عرض واضح. ربح محسوب.</title>
+  <style>
+    :root{--ink:#17251f;--muted:#68736d;--line:#dfe5dc;--paper:#fff;--canvas:#f4f5f0;--lime:#c7ef70;--green:#264637;--soft:#eaf2e6;--gold:#d7a646;--red:#bc5e53;--shadow:0 18px 55px rgba(34,55,41,.09);font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--canvas);line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1140px,calc(100% - 36px));margin:auto}
+    .topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px;letter-spacing:-.6px}.brandmark{width:34px;height:34px;border-radius:11px;background:var(--green);color:var(--lime);display:grid;place-items:center;font-size:19px}.nav{display:flex;align-items:center;gap:26px;color:#526159;font-size:13px}.nav a:hover{color:var(--green)}.nav-cta,.btn-primary{border:0;background:var(--green);color:#fff;border-radius:11px;padding:11px 17px;font-weight:700}.nav-cta:hover,.btn-primary:hover{background:#1a3527}.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-quiet{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:10px 15px;font-weight:700}.btn-quiet:hover{border-color:#aab8a8;background:#fbfcf8}.btn-danger{border:0;background:#f8e9e5;color:#934d42;border-radius:10px;padding:10px 13px;font-weight:700}.btn-danger:hover{background:#f3dbd5}.hero{padding:72px 0 62px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:60px}.eyebrow{font-size:12px;font-weight:750;color:#43634b;letter-spacing:.2px;display:flex;align-items:center;gap:8px}.eyebrow:before{content:"";width:22px;height:2px;background:#8daf64}.hero h1{font-size:clamp(40px,5vw,64px);letter-spacing:-2.8px;line-height:1.12;margin:18px 0 16px;max-width:570px}.hero h1 span{color:#587d4e}.hero p{font-size:17px;color:var(--muted);max-width:500px;margin:0}.hero-actions{display:flex;gap:11px;margin-top:28px}.trustline{font-size:12px;color:#77827b;margin-top:18px}.hero-card{background:#e8ede4;padding:28px;border-radius:24px;position:relative;min-height:365px;overflow:hidden}.hero-card:before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:#d6e6c8;top:-170px;left:-95px}.mini-quote{position:relative;background:white;border:1px solid #e4e9e1;border-radius:17px;padding:22px;box-shadow:var(--shadow);max-width:410px;margin:10px auto 0;transform:rotate(-1.5deg)}.mini-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #edf0eb;padding-bottom:14px}.mini-logo{font-weight:850;font-size:14px}.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:750;background:#edf5e8;color:#4e744e}.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.mini-client{margin:16px 0 12px;font-size:12px;color:#7b857d}.mini-service{font-weight:750;font-size:17px}.mini-line{display:flex;justify-content:space-between;color:#737d75;font-size:12px;margin:9px 0}.mini-total{display:flex;justify-content:space-between;border-top:1px solid #edf0eb;padding-top:13px;margin-top:13px;font-weight:850}.mini-total strong{font-size:20px}.profit-sticker{position:absolute;bottom:24px;left:22px;background:var(--lime);border-radius:13px;padding:10px 13px;box-shadow:0 9px 22px #8ca97b42;transform:rotate(3deg)}.profit-sticker b{display:block;font-size:16px}.profit-sticker small{font-size:10px;color:#43513d}
+    .section{padding:58px 0}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px;gap:18px}.section-head h2{font-size:27px;letter-spacing:-.8px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:5px 0 0}.app-shell{background:var(--paper);border:1px solid #e1e6dd;border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.app-top{padding:19px 23px;border-bottom:1px solid #e9ede7;display:flex;justify-content:space-between;align-items:center;gap:14px}.app-title{font-weight:800;font-size:16px}.app-sub{color:#87918a;font-size:11px;margin-top:3px}.top-actions{display:flex;gap:8px;align-items:center}.icon-btn{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 10px;color:#506058;font-weight:650;font-size:12px}.icon-btn:hover{background:#f8faf6}.app-body{padding:22px}.demo-note{background:#f5f8ef;border:1px solid #e8eedc;border-radius:10px;color:#687463;padding:9px 12px;font-size:11px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}.demo-note b{color:#40583b}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}.stat{border:1px solid #e7ebe5;border-radius:13px;padding:14px 15px}.stat-label{font-size:11px;color:#78847b}.stat-value{font-size:24px;line-height:1.2;font-weight:850;margin-top:8px;letter-spacing:-.8px}.stat-foot{font-size:10px;color:#8b958d;margin-top:4px}.stat.accent{background:#f1f6eb;border-color:#e1ebd8}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 13px}.filter-list{display:flex;gap:6px;flex-wrap:wrap}.filter{border:1px solid transparent;background:transparent;border-radius:9px;padding:7px 11px;color:#78837a;font-size:11px;font-weight:700}.filter.active{background:#eaf2e6;color:#355640}.search{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;width:180px;font-size:11px;outline:none}.search:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:#8eaa82;box-shadow:0 0 0 3px #9dbb811f}.quote-list{display:flex;flex-direction:column}.quote-head,.quote-row{display:grid;grid-template-columns:1.35fr 1.1fr .8fr .75fr .75fr auto;align-items:center;gap:10px}.quote-head{padding:9px 10px;color:#9aa39c;font-size:10px}.quote-row{border-top:1px solid #eff1ed;padding:12px 10px}.quote-client{font-size:12px;font-weight:750}.quote-description{color:#8c968e;font-size:10px;margin-top:2px}.quote-date,.quote-amount{font-size:11px;color:#5c685f}.quote-amount{font-weight:750}.status-select{border:0;border-radius:20px;background:#f1f4ef;padding:5px 8px;font-size:10px;color:#58665c;max-width:100px}.status-select[data-status="sent"]{background:#eff3fc;color:#526e9b}.status-select[data-status="accepted"]{background:#eaf4e7;color:#4e784c}.status-select[data-status="declined"]{background:#f9efed;color:#9c625a}.row-actions{display:flex;gap:4px;justify-content:flex-end}.row-btn{border:1px solid #e7ebe5;background:white;border-radius:8px;padding:6px 8px;color:#637067;font-size:10px;white-space:nowrap}.row-btn:hover{background:#f5f8f2}.empty{padding:32px;text-align:center;color:#8a958d;font-size:12px;border-top:1px solid #eff1ed}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature{padding:21px;background:#fff;border:1px solid var(--line);border-radius:15px}.feature-icon{width:34px;height:34px;background:#eaf2e6;border-radius:10px;display:grid;place-items:center;font-size:16px}.feature h3{font-size:15px;margin:14px 0 5px}.feature p{font-size:12px;color:var(--muted);margin:0}.footer{border-top:1px solid var(--line);padding:24px 0 30px;color:#7b867e;font-size:11px;display:flex;justify-content:space-between;gap:12px}.modal-backdrop{position:fixed;inset:0;background:#17251f80;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.open{display:flex}.modal{width:min(560px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 30px 80px #0d1d1380}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.modal-head h3{font-size:18px;margin:0}.close{border:0;background:#f1f3ef;border-radius:8px;width:32px;height:32px;font-size:17px;color:#68736d}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#5d6b60}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:#fff;outline:none;font-size:12px;color:var(--ink)}.field textarea{min-height:65px;resize:vertical}.calc-box{grid-column:1/-1;background:#f4f7ef;border:1px solid #e7eddf;border-radius:11px;padding:12px;display:flex;align-items:center;justify-content:space-between}.calc-box small{display:block;color:#7c877e;font-size:10px}.calc-box strong{font-size:20px}.margin-preview{font-size:11px;color:#54704c}.modal-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:16px}.toast{position:fixed;bottom:22px;left:22px;background:#17251f;color:white;padding:11px 15px;border-radius:11px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:none}.print-card{display:none}
+    @media(max-width:780px){.hero{grid-template-columns:1fr;gap:30px;padding:48px 0}.hero-card{min-height:320px}.nav a:not(.nav-cta){display:none}.stats{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}.quote-head{display:none}.quote-row{grid-template-columns:1fr auto;gap:7px;padding:13px 8px}.quote-row>*:nth-child(2),.quote-row>*:nth-child(3),.quote-row>*:nth-child(4){grid-column:1}.quote-row>*:nth-child(5){grid-column:2;grid-row:1}.quote-row .row-actions{grid-column:2;grid-row:2/5}.quote-date:before{content:"تاريخ العرض: ";color:#a0a8a1}.quote-amount:before{content:"القيمة: ";color:#a0a8a1}.toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.section{padding:42px 0}.app-body{padding:14px}.app-top{padding:15px}.demo-note{align-items:flex-start;flex-direction:column}.footer{flex-direction:column}.hero h1{font-size:45px}.form-grid{grid-template-columns:1fr}.field.full,.calc-box{grid-column:1}}
+    @media print{body{background:#fff}.topbar,.hero,.section:not(#workspace),.app-top,.demo-note,.stats,.toolbar,.quote-head,.row-actions,.status-select,.footer{display:none!important}.wrap{width:100%}.section#workspace{padding:0}.section-head{margin:0 0 10px}.app-shell{border:0;box-shadow:none}.app-body{padding:0}.quote-row{break-inside:avoid}.quote-row>*{color:#222!important}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="سعّر، الرئيسية"><span class="brandmark">س</span>سَعّر</a>
+    <nav class="nav"><a href="#features">كيف يساعدك</a><a href="#workspace">جرّب النموذج</a><a class="nav-cta" href="#workspace">أنشئ أول عرض ↙</a></nav>
+  </header>
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">للخدمات المستقلة والأعمال الصغيرة</div>
+        <h1>عرض واضح.<br><span>وربح محسوب.</span></h1>
+        <p>احسب سعرك بهامش ربح واضح، جهّز عرضًا مرتبًا، وتابع حالته من لوحة واحدة — بدون جداول متعبة.</p>
+        <div class="hero-actions"><a class="btn-primary" href="#workspace">جرّب النموذج الآن <span>↙</span></a><a class="btn-quiet" href="#features">اكتشف الطريقة</a></div>
+        <div class="trustline">نسخة تجريبية محلية · بياناتك تبقى على جهازك · ما في إرسال تلقائي</div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="mini-quote">
+          <div class="mini-top"><span class="mini-logo">سَعّر <small style="font-weight:400;color:#8b968e">/ عرض سعر</small></span><span class="pill">بانتظار الرد</span></div>
+          <div class="mini-client">عرض إلى · مؤسسة البيت الهادئ</div>
+          <div class="mini-service">تنظيف عميق للشقة</div>
+          <div class="mini-line"><span>التكلفة المقدّرة</span><span>١٨٠ د.أ</span></div>
+          <div class="mini-line"><span>هامش الربح المستهدف</span><span>٣٠٪</span></div>
+          <div class="mini-total"><span>السعر المقترح</span><strong>٢٥٧ د.أ</strong></div>
+        </div>
+        <div class="profit-sticker"><b>الربح واضح من البداية</b><small>كل عرض يبدأ بحساب مفهوم</small></div>
+      </div>
+    </section>
+    <section class="wrap section" id="workspace">
+      <div class="section-head"><div><h2>مساحة عروضك</h2><p>احسب، احفظ، وارجع لأي عرض وقت ما تحتاج.</p></div><button class="btn-primary" id="newQuote">＋ عرض جديد</button></div>
+      <div class="app-shell">
+        <div class="app-top"><div><div class="app-title">لوحة العروض</div><div class="app-sub">عروض الأسعار والمتابعة في مكان واحد</div></div><div class="top-actions"><button class="icon-btn" id="exportBtn" title="تنزيل نسخة من عروضك">↓ نسخة احتياطية</button><button class="icon-btn" id="printBtn" title="طباعة القائمة">طباعة</button></div></div>
+        <div class="app-body">
+          <div class="demo-note"><span><b>نموذج تجريبي:</b> البيانات محفوظة في هذا المتصفح فقط؛ أضف عروضًا تجريبية أو صدّر نسخة احتياطية.</span><span>لا يوجد حساب أو مزامنة سحابية</span></div>
+          <div class="stats">
+            <div class="stat"><div class="stat-label">كل العروض</div><div class="stat-value" id="statAll">0</div><div class="stat-foot">محفوظة على هذا الجهاز</div></div>
+            <div class="stat"><div class="stat-label">بانتظار رد</div><div class="stat-value" id="statPending">0</div><div class="stat-foot">عروض أُرسلت للعميل</div></div>
+            <div class="stat accent"><div class="stat-label">عروض مقبولة</div><div class="stat-value" id="statWon">0</div><div class="stat-foot">مجموع قيمتها <span id="statWonValue">0</span></div></div>
+            <div class="stat"><div class="stat-label">هامش الربح المقترح</div><div class="stat-value" id="statMargin">—</div><div class="stat-foot">متوسط العروض المحفوظة</div></div>
+          </div>
+          <div class="toolbar"><div class="filter-list" id="filters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="draft">مسودة</button><button class="filter" data-filter="sent">بانتظار الرد</button><button class="filter" data-filter="accepted">مقبول</button><button class="filter" data-filter="declined">مرفوض</button></div><input class="search" id="search" type="search" placeholder="ابحث عن عميل أو خدمة…" aria-label="بحث"></div>
+          <div class="quote-list"><div class="quote-head"><span>العميل / الخدمة</span><span>تاريخ العرض</span><span>السعر</span><span>الهامش</span><span>الحالة</span><span></span></div><div id="quoteRows"></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="features">
+      <div class="section-head"><div><h2>من التكلفة إلى قرار واضح</h2><p>خطوات قليلة تساعدك تسعّر بثقة وتتابع بدون ما تضيع التفاصيل.</p></div></div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">⌗</div><h3>احسب هامش الربح</h3><p>أدخل تكلفتك والهامش المطلوب، وشوف السعر المقترح فورًا. عدّل الرقم إذا احتجت.</p></article>
+        <article class="feature"><div class="feature-icon">▤</div><h3>احفظ كل عرض</h3><p>اسم العميل، الخدمة، السعر والحالة تبقى مرتبة بدل ما تتبعثر بين ملاحظاتك.</p></article>
+        <article class="feature"><div class="feature-icon">↗</div><h3>تابع بالطريقة اللي تناسبك</h3><p>جهّز رسالة واتساب أو اطبع العرض. أنت تراجع الرسالة وترسلها بنفسك.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>سَعّر · نموذج أولي قابل للتجربة</span><span>الفكرة: أدوات بسيطة تساعد الأعمال الصغيرة على تسعير خدماتها بوضوح.</span></footer>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="quoteForm">
+      <div class="modal-head"><h3 id="modalTitle">إنشاء عرض سعر</h3><button type="button" class="close" id="closeModal" aria-label="إغلاق">×</button></div>
+      <div class="form-grid">
+        <div class="field"><label for="client">اسم العميل</label><input id="client" required maxlength="70" placeholder="مثال: سارة أحمد"></div>
+        <div class="field"><label for="phone">رقم واتساب (اختياري)</label><input id="phone" inputmode="tel" maxlength="24" placeholder="962 7…"></div>
+        <div class="field full"><label for="business">اسم نشاطك (يظهر في العرض)</label><input id="business" maxlength="70" placeholder="مثال: استوديو نقطة"></div>
+        <div class="field full"><label for="service">الخدمة</label><input id="service" required maxlength="100" placeholder="مثال: تصميم هوية بصرية"></div>
+        <div class="field"><label for="cost">التكلفة عليك</label><input id="cost" type="number" min="0" step="0.01" required placeholder="150"></div>
+        <div class="field"><label for="margin">هامش الربح المستهدف من سعر البيع (%)</label><input id="margin" type="number" min="0" max="90" step="1" value="30" required></div>
+        <div class="calc-box"><div><small>السعر المقترح (التكلفة ÷ (1 − الهامش))</small><strong id="calcPrice">0</strong></div><span class="margin-preview" id="calcProfit">ربح تقريبي: 0</span></div>
+        <div class="field"><label for="currency">العملة</label><select id="currency"><option value="د.أ">دينار أردني (د.أ)</option><option value="ر.س">ريال سعودي (ر.س)</option><option value="د.إ">درهم إماراتي (د.إ)</option><option value="$">دولار ($)</option><option value="ج.م">جنيه مصري (ج.م)</option></select></div>
+        <div class="field"><label for="status">حالة العرض</label><select id="status"><option value="draft">مسودة</option><option value="sent">بانتظار الرد</option><option value="accepted">مقبول</option><option value="declined">مرفوض</option></select></div>
+        <div class="field full"><label for="notes">ملاحظة (اختياري)</label><textarea id="notes" maxlength="300" placeholder="تفاصيل أو موعد متفق عليه"></textarea></div>
+      </div>
+      <div class="modal-actions"><button class="btn-primary" type="submit">حفظ العرض</button><button class="btn-quiet" type="button" id="cancelModal">إلغاء</button><button class="btn-danger" type="button" id="deleteQuote" hidden>حذف العرض</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    (()=>{
+      const KEY='saeer_quotes_v1';
+      const localDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      const today=()=>localDate(new Date());
+      const day=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return localDate(d)};
+      const demo=[
+        {id:'q1',client:'مؤسسة البيت الهادئ',phone:'',service:'تنظيف عميق لشقة',cost:180,margin:30,currency:'د.أ',status:'sent',created:day(-1),notes:'متابعة بعد يومين'},
+        {id:'q2',client:'ليان خليل',phone:'',service:'تصميم هوية بصرية',cost:320,margin:35,currency:'د.أ',status:'accepted',created:day(-3),notes:''},
+        {id:'q3',client:'مخبز سنابل',phone:'',service:'تصوير منتجات — 12 صورة',cost:95,margin:40,currency:'د.أ',status:'draft',created:today(),notes:'يشمل تعديل الألوان'},
+        {id:'q4',client:'مروان حداد',phone:'',service:'صيانة مكيفين',cost:60,margin:25,currency:'د.أ',status:'sent',created:day(-5),notes:''}
+      ];
+      const labels={draft:'مسودة',sent:'بانتظار الرد',accepted:'مقبول',declined:'مرفوض'};
+      const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      let quotes;try{quotes=JSON.parse(localStorage.getItem(KEY));if(!Array.isArray(quotes))quotes=null}catch{quotes=null}
+      if(!quotes){quotes=demo;save()}
+      let activeFilter='all';let editingId=null;
+      const $=s=>document.querySelector(s);
+      function price(q){return q.cost/(1-q.margin/100)}
+      function money(n,c){return `${new Intl.NumberFormat('ar', {maximumFractionDigits:0}).format(Math.round(n))} ${c}`}
+      function save(){localStorage.setItem(KEY,JSON.stringify(quotes))}
+      function dateLabel(s){try{return new Intl.DateTimeFormat('ar',{day:'numeric',month:'short'}).format(new Date(s+'T12:00:00'))}catch{return s}}
+      function render(){
+        const accepted=quotes.filter(q=>q.status==='accepted');
+        $('#statAll').textContent=quotes.length;
+        $('#statPending').textContent=quotes.filter(q=>q.status==='sent').length;
+        $('#statWon').textContent=accepted.length;
+        const grouped={};accepted.forEach(q=>grouped[q.currency]=(grouped[q.currency]||0)+price(q));
+        $('#statWonValue').textContent=Object.entries(grouped).map(([c,v])=>money(v,c)).join(' · ')||'0';
+        $('#statMargin').textContent=quotes.length?`${Math.round(quotes.reduce((a,q)=>a+Number(q.margin),0)/quotes.length)}٪`:'—';
+        const query=$('#search').value.trim().toLowerCase();
+        const filtered=quotes.filter(q=>(activeFilter==='all'||q.status===activeFilter)&&(!query||`${q.client} ${q.service} ${q.notes}`.toLowerCase().includes(query)));
+        $('#quoteRows').innerHTML=filtered.length?filtered.map(q=>`<div class="quote-row" data-id="${esc(q.id)}">
+          <div><div class="quote-client">${esc(q.client)}</div><div class="quote-description">${esc(q.service)}</div></div>
+          <div class="quote-date">${dateLabel(q.created)}</div><div class="quote-amount">${money(price(q),q.currency)}</div><div class="quote-amount">${q.margin}٪</div>
+          <div><select class="status-select" data-status="${q.status}" aria-label="حالة ${esc(q.client)}"><option value="draft" ${q.status==='draft'?'selected':''}>مسودة</option><option value="sent" ${q.status==='sent'?'selected':''}>بانتظار الرد</option><option value="accepted" ${q.status==='accepted'?'selected':''}>مقبول</option><option value="declined" ${q.status==='declined'?'selected':''}>مرفوض</option></select></div>
+          <div class="row-actions"><button class="row-btn" data-action="message">رسالة</button><button class="row-btn" data-action="print">طباعة</button><button class="row-btn" data-action="edit">تعديل</button></div>
+        </div>`).join(''):`<div class="empty">ما في عروض مطابقة. جرّب تغيير البحث أو أنشئ عرضًا جديدًا.</div>`;
+      }
+      function toast(message){const t=$('#toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+      function openModal(q){editingId=q?.id||null;$('#modalTitle').textContent=q?'تعديل العرض':'إنشاء عرض سعر';$('#deleteQuote').hidden=!q;$('#client').value=q?.client||'';$('#phone').value=q?.phone||'';$('#business').value=q?.business||'';$('#service').value=q?.service||'';$('#cost').value=q?.cost??'';$('#margin').value=q?.margin??30;$('#currency').value=q?.currency||'د.أ';$('#status').value=q?.status||'draft';$('#notes').value=q?.notes||'';calc();$('#modalBackdrop').classList.add('open');setTimeout(()=>$('#client').focus(),30)}
+      function closeModal(){$('#modalBackdrop').classList.remove('open');editingId=null}
+      function calc(){const c=Number($('#cost').value)||0,m=Number($('#margin').value)||0,valid=m<100;const total=valid?c/(1-m/100):0;$('#calcPrice').textContent=money(total,$('#currency').value);$('#calcProfit').textContent=`ربح تقريبي: ${money(total-c,$('#currency').value)}`}
+      async function copyText(text){try{await navigator.clipboard.writeText(text)}catch{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();document.execCommand('copy');ta.remove()}}
+      function messageFor(q){return `مرحبًا ${q.client}، جهزت لك عرض ${q.service} بقيمة ${money(price(q),q.currency)}. إذا عندك أي سؤال أو تحب نراجع التفاصيل سوا، أنا جاهز. — ${q.business||document.querySelector('.brand').innerText.trim()}`}
+      function printQuote(q){const w=window.open('','_blank');if(!w){toast('اسمح بفتح النافذة لطباعة العرض');return}const date=dateLabel(q.created);const html=`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>عرض سعر — ${esc(q.client)}</title><style>body{font:16px Tahoma,Arial,sans-serif;color:#17251f;margin:0;background:#f1f3ee}.page{background:#fff;max-width:760px;margin:32px auto;padding:48px 54px;min-height:750px}.head{display:flex;justify-content:space-between;align-items:start;border-bottom:2px solid #294536;padding-bottom:24px}.brand{font-weight:800;font-size:20px}.tag{color:#637067;font-size:13px;margin-top:5px}.number{color:#66736a;font-size:13px}.title{font-size:30px;margin:34px 0 24px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#f6f8f4;padding:17px;border-radius:10px;font-size:14px}.label{display:block;font-size:11px;color:#778279;margin-bottom:4px}.service{margin:32px 0 0;border-collapse:collapse;width:100%}.service th,.service td{text-align:right;padding:14px 10px;border-bottom:1px solid #e7ebe5}.service th{font-size:12px;color:#778279}.total{margin:25px 0 0 auto;width:260px;display:flex;justify-content:space-between;font-weight:800;font-size:18px}.notes{margin-top:42px;padding-top:16px;border-top:1px solid #e7ebe5;color:#647067;font-size:13px}.foot{margin-top:60px;color:#89938b;font-size:11px}@media print{body{background:white}.page{margin:0 auto;box-shadow:none;min-height:0;padding:22mm 18mm}}</style><main class="page"><header class="head"><div><div class="brand">${esc(q.business||'سَعّر')} <span class="tag">/ عرض سعر</span></div><div class="tag">مقدم الخدمة</div></div><div class="number">التاريخ · ${esc(date)}</div></header><h1 class="title">عرض سعر</h1><section class="meta"><div><span class="label">مقدم إلى</span><b>${esc(q.client)}</b></div><div><span class="label">رقم العرض</span><b>${esc(q.id.slice(-6).toUpperCase())}</b></div></section><table class="service"><thead><tr><th>الخدمة</th><th>القيمة</th></tr></thead><tbody><tr><td>${esc(q.service)}</td><td>${money(price(q),q.currency)}</td></tr></tbody></table><div class="total"><span>الإجمالي</span><span>${money(price(q),q.currency)}</span></div>${q.notes?`<div class="notes"><b>ملاحظات</b><br>${esc(q.notes)}</div>`:''}<div class="foot">شكرًا لثقتكم. يمكن طباعة هذا العرض أو حفظه بصيغة PDF من نافذة الطباعة.</div></main></html>`;w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),350)}
+      function exportData(){const blob=new Blob([JSON.stringify(quotes,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='saeer-quotes-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);toast('تم تنزيل النسخة الاحتياطية')}
+      $('#newQuote').addEventListener('click',()=>openModal());$('#closeModal').addEventListener('click',closeModal);$('#cancelModal').addEventListener('click',closeModal);
+      $('#modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
+      ['cost','margin','currency'].forEach(id=>$('#'+id).addEventListener('input',calc));
+      $('#quoteForm').addEventListener('submit',e=>{e.preventDefault();const cost=Number($('#cost').value),margin=Number($('#margin').value);if(!Number.isFinite(cost)||cost<0||margin<0||margin>=90){toast('تحقق من التكلفة والهامش (من 0 إلى 89٪)');return}const old=quotes.find(q=>q.id===editingId);const makeId=()=>globalThis.crypto?.randomUUID?.()||`q-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;const q={id:editingId||makeId(),client:$('#client').value.trim(),phone:$('#phone').value.trim(),business:$('#business').value.trim(),service:$('#service').value.trim(),cost,margin,currency:$('#currency').value,status:$('#status').value,created:old?.created||today(),notes:$('#notes').value.trim()};if(editingId)quotes=quotes.map(x=>x.id===editingId?q:x);else quotes.unshift(q);save();render();closeModal();toast('انحفظ العرض')});
+      $('#deleteQuote').addEventListener('click',()=>{if(!editingId)return;if(!confirm('تحذف هذا العرض من هذا الجهاز؟'))return;quotes=quotes.filter(q=>q.id!==editingId);save();render();closeModal();toast('انحذف العرض')});
+      $('#quoteRows').addEventListener('change',e=>{if(e.target.matches('.status-select')){const row=e.target.closest('.quote-row');const q=quotes.find(x=>x.id===row.dataset.id);q.status=e.target.value;save();render();toast('تحدّثت حالة العرض')}});
+      $('#quoteRows').addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const q=quotes.find(x=>x.id===b.closest('.quote-row').dataset.id);if(b.dataset.action==='edit')openModal(q);if(b.dataset.action==='print')printQuote(q);if(b.dataset.action==='message'){const msg=messageFor(q);if(q.phone){const digits=q.phone.replace(/[^\d]/g,'');window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`,'_blank','noopener,noreferrer')}await copyText(msg);toast('انسخت الرسالة — راجعها قبل إرسالها')}});
+      $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});
+      $('#search').addEventListener('input',render);$('#exportBtn').addEventListener('click',exportData);$('#printBtn').addEventListener('click',()=>window.print());
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});render();
+    })();
+  </script>
+</body>
+</html>
